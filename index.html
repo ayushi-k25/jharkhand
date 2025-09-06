@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AR Waterfall - Jharkhand Tourism</title>
+
+  <!-- ✅ Scripts (only once) -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body, html {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    .info-box {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Info instructions -->
+  <div class="info-box">
+    <h3>🌊 Hundru Falls - AR Demo</h3>
+    <p>Point your camera at the <b>Hiro marker</b> to see the waterfall effect.</p>
+  </div>
+
+  <!-- AR Scene -->
+  <a-scene embedded arjs>
+    <!-- Marker -->
+    <a-marker type="pattern" 
+              url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/three.js/data/patt.hiro">
+
+      <!-- Rock wall -->
+      <a-box position="0 0.5 0" depth="0.3" height="1.5" width="1" color="#555"></a-box>
+
+      <!-- Flowing waterfall -->
+      <a-plane position="0 0.8 0.26" width="0.6" height="1.2" rotation="-90 0 0"
+               material="src: url(https://i.imgur.com/Jt6plnK.jpg); repeat: 1 2; transparent:true; opacity:0.85">
+      </a-plane>
+      <a-animation attribute="material.offset" to="0 -1" dur="1800" repeat="indefinite"></a-animation>
+
+      <!-- Pool -->
+      <a-cylinder position="0 -0.3 0.2" radius="0.7" height="0.1" color="blue" opacity="0.6"></a-cylinder>
+
+      <!-- Label -->
+      <a-text value="Hundru Falls" position="-0.6 1.5 0" color="black"></a-text>
+    </a-marker>
+
+    <!-- Camera -->
+    <a-entity camera></a-entity>
+  </a-scene>
+</body>
+</html>
